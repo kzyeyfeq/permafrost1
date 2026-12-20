@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "permafrost:block/frozen_iron_ore"
+      "model": "permafrost:block/frozen_iron_ore_model"
     }
   }
 }

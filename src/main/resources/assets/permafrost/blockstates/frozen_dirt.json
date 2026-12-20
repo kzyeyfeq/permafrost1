@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "permafrost:block/frozen_dirt"
+      "model": "permafrost:block/frozen_dirt_model"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "permafrost:block/pebble_pile"
+      "model": "permafrost:block/pebble_pile_model"
     }
   }
 }
