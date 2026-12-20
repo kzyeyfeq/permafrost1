@@ -40,7 +40,7 @@ public class BlizzardHandler {
         if (height <= 0) return;
         ServerLevel overworld = event.getServer().overworld();
         if (!WorldUtil.isPermafrostBiome(overworld, overworld.getSharedSpawnPos())) return;
-        event.getServer().getGameRules().getRule(GameRules.RULE_SNOW_ACCUMULATION_HEIGHT)
+        event.getServer().getGameRules().getRule(GameRules.RULE_SNOW_ACCUMULATIONHEIGHT)
                 .set(height, event.getServer());
     }
 }
