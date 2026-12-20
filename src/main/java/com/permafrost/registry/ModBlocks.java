@@ -1,0 +1,54 @@
+package com.permafrost.registry;
+
+import com.permafrost.Permafrost;
+import com.permafrost.block.ScatterBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.Material;
+import net.minecraft.world.level.material.MaterialColor;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+public final class ModBlocks {
+    public static final DeferredRegister<Block> BLOCKS =
+            DeferredRegister.create(ForgeRegistries.BLOCKS, Permafrost.MODID);
+
+    public static final RegistryObject<Block> FROZEN_DIRT = BLOCKS.register("frozen_dirt",
+            () -> new Block(BlockBehaviour.Properties.of(Material.DIRT, MaterialColor.COLOR_LIGHT_GRAY)
+                    .strength(3.0F, 3.0F).sound(SoundType.GRAVEL).requiresCorrectToolForDrops()));
+
+    public static final RegistryObject<Block> FROZEN_STONE = BLOCKS.register("frozen_stone",
+            () -> new Block(BlockBehaviour.Properties.of(Material.STONE, MaterialColor.COLOR_GRAY)
+                    .strength(3.0F, 6.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    public static final RegistryObject<Block> FROZEN_COAL_ORE = BLOCKS.register("frozen_coal_ore",
+            () -> new Block(BlockBehaviour.Properties.of(Material.STONE, MaterialColor.COLOR_GRAY)
+                    .strength(4.5F, 3.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    public static final RegistryObject<Block> FROZEN_IRON_ORE = BLOCKS.register("frozen_iron_ore",
+            () -> new Block(BlockBehaviour.Properties.of(Material.STONE, MaterialColor.COLOR_GRAY)
+                    .strength(4.5F, 3.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+    public static final RegistryObject<Block> FROZEN_LOG = BLOCKS.register("frozen_log",
+            () -> new RotatedPillarBlock(BlockBehaviour.Properties.of(Material.WOOD, MaterialColor.COLOR_LIGHT_GRAY)
+                    .strength(2.5F).sound(SoundType.WOOD)));
+
+    public static final RegistryObject<Block> STICK_PILE = BLOCKS.register("stick_pile",
+            () -> new ScatterBlock(scatterProps(SoundType.WOOD)));
+
+    public static final RegistryObject<Block> PEBBLE_PILE = BLOCKS.register("pebble_pile",
+            () -> new ScatterBlock(scatterProps(SoundType.GRAVEL)));
+
+    public static final RegistryObject<Block> COAL_SCRAP = BLOCKS.register("coal_scrap",
+            () -> new ScatterBlock(scatterProps(SoundType.STONE)));
+
+    private static BlockBehaviour.Properties scatterProps(SoundType sound) {
+        return BlockBehaviour.Properties.of(Material.DECORATION)
+                .noCollission().noOcclusion().instabreak().sound(sound);
+    }
+
+    private ModBlocks() {}
+}
