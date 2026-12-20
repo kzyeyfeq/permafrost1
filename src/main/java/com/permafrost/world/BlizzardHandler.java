@@ -6,7 +6,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.fml.common.Mod;
@@ -31,16 +30,5 @@ public class BlizzardHandler {
         int max = Math.max(min, PermafrostConfig.BLIZZARD_MAX_TICKS.get());
         int duration = min + level.random.nextInt(max - min + 1);
         level.setWeatherParameters(0, duration, true, false);
-    }
-
-    /** Накопление снега слоями при метели (правило snowAccumulationHeight). */
-    @SubscribeEvent
-    public static void onServerStarting(ServerStartingEvent event) {
-        int height = PermafrostConfig.SNOW_ACCUMULATION_HEIGHT.get();
-        if (height <= 0) return;
-        ServerLevel overworld = event.getServer().overworld();
-        if (!WorldUtil.isPermafrostBiome(overworld, overworld.getSharedSpawnPos())) return;
-        event.getServer().getGameRules().getRule(GameRules.RULE_SNOW_ACCUMULATIONHEIGHT)
-                .set(height, event.getServer());
     }
 }
